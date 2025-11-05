@@ -1,0 +1,331 @@
+/* Reset default style agar layout konsisten di semua browser */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  scroll-behavior: smooth; /* Efek scroll halus antar section */
+}
+
+/* Variabel warna utama agar mudah diubah dari satu tempat */
+:root {
+  --color-primary: #C5366E;   /* Warna utama (merah muda gelap) */
+  --color-secondary: #E0669B; /* Warna gradasi pendamping */
+  --color-soft: #CEA6AD;      /* Warna lembut untuk background */
+  --color-light: #F2D8C9;     /* Warna pastel terang */
+  --color-dark: #3a0a25;      /* Warna teks gelap */
+  --text-dark: #2b1b1b;       /* Warna teks utama */
+  --text-light: #fff;         /* Warna teks terang */
+}
+
+/* Body keseluruhan halaman */
+body {
+  background: linear-gradient(180deg, var(--color-light) 0%, var(--color-soft) 100%);
+  color: var(--text-dark);
+  line-height: 1.8;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: rgba(197, 54, 110, 0.9); /* Transparan pink */
+  backdrop-filter: blur(6px); /* Efek blur kaca */
+  color: var(--text-light);
+  padding: 20px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Bayangan bawah */
+}
+
+/* Judul header (nama atau logo) */
+header h1 {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 22px;
+}
+
+/* ===== NAVBAR ===== */
+nav a {
+  color: var(--text-light);
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+  color: var(--color-light); /* Efek hover lebih terang */
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 10%;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-radius: 0 0 80px 80px; /* Sudut bawah membulat */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  animation: fadeIn 1.2s ease-in-out;
+  color: var(--text-light);
+}
+
+/* Bagian teks di hero */
+.hero .intro {
+  flex: 1 1 50%;
+  padding-right: 30px;
+}
+
+.hero .intro h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 15px;
+}
+
+.hero .intro h2 span {
+  color: var(--color-light); /* Warna khusus pada teks tertentu */
+}
+
+.hero .intro p {
+  font-size: 15px;
+  color: #fce4ec;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* Gambar profil di hero */
+.hero-img {
+  flex: 1 1 40%;
+  max-width: 320px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  animation: float 3s ease-in-out infinite; /* Efek gambar melayang */
+}
+
+/* ===== BUTTON STYLE ===== */
+.btn {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  padding: 10px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(197, 54, 110, 0.4);
+}
+
+/* Tombol outline */
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about {
+  padding: 80px 10%;
+  text-align: center;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.about h2 {
+  font-size: 28px;
+  color: var(--color-primary);
+  margin-bottom: 15px;
+}
+
+.about p {
+  max-width: 800px;
+  margin: 0 auto;
+  color: #70384b;
+  font-size: 15px;
+}
+
+/* ===== SPECIALITY SECTION ===== */
+.speciality {
+  padding: 70px 10%;
+  background-color: var(--color-light);
+  text-align: center;
+}
+
+.speciality h2 {
+  font-size: 26px;
+  color: var(--color-primary);
+  margin-bottom: 40px;
+}
+
+.speciality .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+/* Kartu keahlian */
+.speciality .card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.speciality .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.speciality .card h3 {
+  margin-top: 8px;
+  color: var(--color-dark);
+}
+
+/* ===== GALLERY SECTION ===== */
+.gallery {
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.gallery h2 {
+  font-size: 28px;
+  color: var(--color-primary);
+  margin-bottom: 15px;
+}
+
+.gallery p {
+  color: #70384b;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+/* Kartu galeri foto */
+.gallery .card {
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.gallery .card:hover {
+  transform: translateY(-8px) scale(1.03);
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.contact form {
+  max-width: 500px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact input,
+.contact textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.contact button {
+  background-color: #d14f88;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ===== CTA PROJECT SECTION ===== */
+.cta-project {
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+  color: white;
+  text-align: center;
+  padding: 70px 20px;
+  border-radius: 80px 80px 0 0;
+}
+
+.cta-project h2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--color-primary);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+footer a {
+  color: var(--color-light);
+  text-decoration: none;
+}
+
+/* ===== ANIMASI ===== */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Efek muncul perlahan saat scroll */
+.fade-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 10px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-img {
+    margin-top: 25px;
+    max-width: 240px;
+  }
+}
